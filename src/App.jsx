@@ -10,11 +10,15 @@ import AddStudent from "./components/add-student";
 function App() {
   const [students, setStudents] = useState(studentsData);
 
+  const handleAddStudent = (newStudent) => {
+    setStudents([...students, newStudent])
+  }
+
   return (
     <div className="App pt-20">
       <Navbar />
 
-      <AddStudent students={students} handleAddStudent={setStudents}/>
+      <AddStudent students={students} handleAddStudent={handleAddStudent}/>
 
       {/* TABLE/LIST HEADER */}
       <TableHeader />

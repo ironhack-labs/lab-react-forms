@@ -1,6 +1,6 @@
 import { useState } from "react";
 
-function AddStudent ({students, handleAddStudent}) {
+function AddStudent ({handleAddStudent}) {
 
   const defaultStudent = {
     fullName: "",
@@ -16,7 +16,7 @@ function AddStudent ({students, handleAddStudent}) {
   const handleFunction = (event) => {
     setStudentData({
         ...studentData, 
-        [event.target.name]: event.type === "checkbox" ? event.target.checked : event.target.value
+        [event.target.name]: event.target.type === "checkbox" ? event.target.checked : event.target.value
     })
   }
 
@@ -33,7 +33,7 @@ function AddStudent ({students, handleAddStudent}) {
             graduated: studentData.graduated
         }
 
-        handleAddStudent([...students, newStudent])
+        handleAddStudent(newStudent)
         setStudentData(defaultStudent)
     }
   
