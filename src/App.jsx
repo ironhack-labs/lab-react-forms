@@ -10,33 +10,17 @@ import AddStudent from "./components/AddStudent";
 function App() {
   const [students, setStudents] = useState(studentsData);
 
-  const handleFormSubmit = (event) => {
-    event.preventDefault()
-    setStudents([...students, {
-      fullName,
-      image,
-      phone,
-      email,
-      program,
-      graduationYear,
-      graduated
-    }],    
-    )
-    setFullName("")
-    setImage("")
-    setPhone("")
-    setEmail("")
-    setProgram("")
-    setGraduationYear("")
-    setGraduated("")
+  const handleAddStudent = (newStudent) => {
+    setStudents([...students, newStudent])
   }
+
 
   return (
     <div className="App pt-20">
       <Navbar />
 
       {/* FORM */}
-      <AddStudent handleFormSubmit={handleFormSubmit} />
+      <AddStudent handleAddStudent={handleAddStudent} />
       {/* FORM END */}
 
 
