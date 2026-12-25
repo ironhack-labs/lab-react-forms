@@ -3,46 +3,66 @@ import { useState } from "react";
 import Navbar from "./components/Navbar";
 import TableHeader from "./components/TableHeader";
 import StudentCard from "./components/StudentCard";
-
 import studentsData from "./assets/students.json";
 
 function App() {
   const [students, setStudents] = useState(studentsData);
+  const [studentForm, setStudentForm] = useState({
+    fullName: "",
+    email: "",
+    phone: "",
+    program: "-- None --",
+    image: "",
+    graduationYear: 2023,
+    graduated: false
+  });
 
+  const handleChange = (e) => {
+    const {name, value, type, checked} = e.target
+    setStudentForm(prev => ({...prev,  [name]: type === "checkbox" ? checked : value}))
+  }
+
+  const addNewStudent = (e) => {
+    e.preventDefault()
+    console.log(students)
+
+    setStudents([...students, studentForm])
+        console.log(students)
+  }
 
   return (
     <div className="App pt-20">
       <Navbar />
 
       {/* FORM */}
-      <form>
+      <form onSubmit={(e) => addNewStudent(e)}>
         <span>Add a Student</span>
         <div>
           <label>
             Full Name
-            <input name="fullName" type="text" placeholder="Full Name" />
+            <input name="fullName" type="text" placeholder="Full Name" value={studentForm.fullName} onChange={(e) => handleChange(e)}/>
           </label>
 
           <label>
             Profile Image
-            <input name="image" type="url" placeholder="Profile Image" />
+            <input name="image" type="url" placeholder="Profile Image" value={studentForm.image} onChange={(e) => handleChange(e)}/>
           </label>
 
           <label>
             Phone
-            <input name="phone" type="tel" placeholder="Phone" />
+            <input name="phone" type="tel" placeholder="Phone" value={studentForm.phone} onChange={(e) => handleChange(e)}/>
           </label>
 
           <label>
             Email
-            <input name="email" type="email" placeholder="Email" />
+            <input name="email" type="email" placeholder="Email" value={studentForm.email} onChange={(e) => handleChange(e)} />
           </label>
         </div>
 
         <div>
           <label>
             Program
-            <select name="program">
+            <select name="program" value={studentForm.program} onChange={(e) => handleChange(e)}>
               <option value="">-- None --</option>
               <option value="Web Dev">Web Dev</option>
               <option value="UXUI">UXUI</option>
@@ -60,12 +80,14 @@ function App() {
               maxLength={4}
               min={2023}
               max={2030}
+              value={studentForm.graduationYear}
+              onChange={(e) => handleChange(e)}
             />
           </label>
 
           <label>
             Graduated
-            <input name="graduated" type="checkbox" />
+            <input name="graduated" type="checkbox"  checked={studentForm.graduated} onChange={(e) => handleChange(e)}/>
           </label>
 
           <button type="submit">Add Student</button>
