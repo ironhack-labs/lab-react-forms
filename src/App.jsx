@@ -23,7 +23,7 @@ function App() {
       phone,
       email,
       program,
-      graduationYear,
+      graduationYear: Number(graduationYear), // to make it a number
       graduated,
     };
     //setStudents([newStudent, ...students]);
@@ -115,7 +115,7 @@ function App() {
               min={2023}
               max={2030}
               value={graduationYear}
-              onChange={(e) => setGraduationYear(Number(e.target.value))}
+              onChange={(e) => setGraduationYear(e.target.value)}
             />
           </label>
 
