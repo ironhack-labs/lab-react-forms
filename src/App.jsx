@@ -12,7 +12,7 @@ function App() {
   const [image, setImage] = useState("");
   const [phone, setPhone] = useState("");
   const [email, setEmail] = useState("");
-  const [program, setProgram] = useState("None");
+  const [program, setProgram] = useState("");
   const [graduationYear, setGraduationYear] = useState(2023);
   const [graduated, setGraduated] = useState(false);
   const handleFormSubmit = (e) => {
@@ -31,7 +31,7 @@ function App() {
     setImage("");
     setPhone("");
     setEmail("");
-    setProgram("None");
+    setProgram("");
     setGraduationYear(2023);
     setGraduated(false);
   };
@@ -114,7 +114,7 @@ function App() {
               min={2023}
               max={2030}
               value={graduationYear}
-              onChange={(e) => setGraduationYear(e.target.value)}
+              onChange={(e) => setGraduationYear(Number(e.target.value))}
             />
           </label>
 
