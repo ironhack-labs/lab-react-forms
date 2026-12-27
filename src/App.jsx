@@ -26,7 +26,8 @@ function App() {
       graduationYear,
       graduated,
     };
-    setStudents([newStudent, ...students]);
+    //setStudents([newStudent, ...students]);
+    setStudents((current) => [newStudent, ...current]); //to avoid relying on the state value captured by the handler.
     setFullName("");
     setImage("");
     setPhone("");
