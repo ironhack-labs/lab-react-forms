@@ -3,32 +3,57 @@ import { useState } from "react";
  * once the submit button is clicked this modul creates a new Student and asks the App.jsx to add it to the the list, where handleAddStudent is just a bridge b/w them
  */
 export default function AddStudent({ handleAddStudent }) {
-  const [fullName, setFullName] = useState("");
+  /*   const [fullName, setFullName] = useState("");
   const [image, setImage] = useState("");
   const [phone, setPhone] = useState("");
   const [email, setEmail] = useState("");
   const [program, setProgram] = useState("");
   const [graduationYear, setGraduationYear] = useState(2023);
-  const [graduated, setGraduated] = useState(false);
+  const [graduated, setGraduated] = useState(false); */
+
+  const [form, setForm] = useState({
+    fullName: "",
+    image: "",
+    phone: "",
+    email: "",
+    program: "",
+    graduationYear: 2023,
+    graduated: false,
+  });
+  const handleChange = (e) => {
+    setForm({ ...form, [e.target.name]: e.target.value });
+  };
+
   const handleFormSubmit = (e) => {
     e.preventDefault();
     const newStudent = {
-      fullName,
+      /*       fullName,
       image,
       phone,
       email,
       program,
       graduationYear: Number(graduationYear), // to make it a number
-      graduated,
+      graduated, */
+      ...form,
+      graduationYear: Number(form.graduationYear),
     };
     handleAddStudent(newStudent); //sending the new student up to the App.jsx
-    setFullName("");
+    /*     setFullName("");
     setImage("");
     setPhone("");
     setEmail("");
     setProgram("");
     setGraduationYear(2023);
-    setGraduated(false);
+    setGraduated(false); */
+    setForm({
+      fullName: "",
+      image: "",
+      phone: "",
+      email: "",
+      program: "",
+      graduationYear: 2023,
+      graduated: false,
+    });
   };
   return (
     <form onSubmit={handleFormSubmit}>
@@ -40,8 +65,8 @@ export default function AddStudent({ handleAddStudent }) {
             name="fullName"
             type="text"
             placeholder="Full Name"
-            value={fullName} //value
-            onChange={(e) => setFullName(e.target.value)} //setter
+            value={form.fullName} //value
+            onChange={handleChange} //setter
           />
         </label>
 
@@ -51,8 +76,8 @@ export default function AddStudent({ handleAddStudent }) {
             name="image"
             type="url"
             placeholder="Profile Image"
-            value={image}
-            onChange={(e) => setImage(e.target.value)}
+            value={form.image}
+            onChange={handleChange}
           />
         </label>
 
@@ -62,8 +87,8 @@ export default function AddStudent({ handleAddStudent }) {
             name="phone"
             type="tel"
             placeholder="Phone"
-            value={phone}
-            onChange={(e) => setPhone(e.target.value)}
+            value={form.phone}
+            onChange={handleChange}
           />
         </label>
 
@@ -73,19 +98,15 @@ export default function AddStudent({ handleAddStudent }) {
             name="email"
             type="email"
             placeholder="Email"
-            value={email}
-            onChange={(e) => setEmail(e.target.value)}
+            value={form.email}
+            onChange={handleChange}
           />
         </label>
       </div>
       <div>
         <label>
           Program
-          <select
-            name="program"
-            value={program}
-            onChange={(e) => setProgram(e.target.value)}
-          >
+          <select name="program" value={form.program} onChange={handleChange}>
             <option value="">-- None --</option>
             <option value="Web Dev">Web Dev</option>
             <option value="UXUI">UXUI</option>
@@ -103,8 +124,8 @@ export default function AddStudent({ handleAddStudent }) {
             maxLength={4}
             min={2023}
             max={2030}
-            value={graduationYear}
-            onChange={(e) => setGraduationYear(e.target.value)}
+            value={form.graduationYear}
+            onChange={handleChange}
           />
         </label>
 
@@ -113,8 +134,8 @@ export default function AddStudent({ handleAddStudent }) {
           <input
             name="graduated"
             type="checkbox"
-            checked={graduated}
-            onChange={(e) => setGraduated(e.target.checked)}
+            checked={form.graduated}
+            onChange={handleChange}
           />
         </label>
 
